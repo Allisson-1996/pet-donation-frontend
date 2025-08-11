@@ -1,0 +1,490 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "PETADOPT API - Adopción de Mascotas",
+    "description": "API completa para la gestión de mascotas y usuarios en la plataforma PETADOPT",
+    "version": "1.0.0",
+    "contact": {
+      "name": "PETADOPT Team",
+      "email": "admin@petadopt.com"
+    }
+  },
+  "host": "localhost:3000",
+  "basePath": "/api",
+  "schemes": ["http", "https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "bearerAuth": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "JWT token. Formato: Bearer {token}"
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "Verificar estado del servidor",
+        "description": "Endpoint para verificar que la API está funcionando correctamente",
+        "responses": {
+          "200": {
+            "description": "Servidor funcionando correctamente",
+            "schema": {
+              "$ref": "#/definitions/HealthCheck"
+            }
+          }
+        }
+      }
+    },
+    "/mascotas": {
+      "get": {
+        "tags": ["Mascotas"],
+        "summary": "Obtener todas las mascotas",
+        "description": "Retorna una lista de todas las mascotas disponibles",
+        "responses": {
+          "200": {
+            "description": "Lista de mascotas obtenida exitosamente",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Mascota"
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Mascotas"],
+        "summary": "Crear nueva mascota",
+        "description": "Crea una nueva mascota en el sistema",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "mascota",
+            "in": "body",
+            "description": "Datos de la mascota a crear",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Mascota"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Mascota creada exitosamente",
+            "schema": {
+              "$ref": "#/definitions/Mascota"
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "401": {
+            "description": "No autorizado",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/mascotas/{id}": {
+      "get": {
+        "tags": ["Mascotas"],
+        "summary": "Obtener mascota por ID",
+        "description": "Retorna una mascota específica por su ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID de la mascota"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mascota encontrada",
+            "schema": {
+              "$ref": "#/definitions/Mascota"
+            }
+          },
+          "404": {
+            "description": "Mascota no encontrada",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Mascotas"],
+        "summary": "Actualizar mascota",
+        "description": "Actualiza los datos de una mascota existente",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID de la mascota"
+          },
+          {
+            "name": "mascota",
+            "in": "body",
+            "description": "Datos actualizados de la mascota",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Mascota"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mascota actualizada exitosamente",
+            "schema": {
+              "$ref": "#/definitions/Mascota"
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "401": {
+            "description": "No autorizado",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "Mascota no encontrada",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Mascotas"],
+        "summary": "Eliminar mascota",
+        "description": "Elimina una mascota del sistema",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID de la mascota"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mascota eliminada exitosamente"
+          },
+          "401": {
+            "description": "No autorizado",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "Mascota no encontrada",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/usuarios/register": {
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Registrar nuevo usuario",
+        "description": "Crea una nueva cuenta de usuario en el sistema",
+        "parameters": [
+          {
+            "name": "usuario",
+            "in": "body",
+            "description": "Datos del usuario a registrar",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Usuario"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Usuario registrado exitosamente",
+            "schema": {
+              "$ref": "#/definitions/Usuario"
+            }
+          },
+          "400": {
+            "description": "Datos inválidos o usuario ya existe",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/usuarios/login": {
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Iniciar sesión",
+        "description": "Autentica un usuario y retorna un token JWT",
+        "parameters": [
+          {
+            "name": "credentials",
+            "in": "body",
+            "description": "Credenciales de login",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Login exitoso",
+            "schema": {
+              "$ref": "#/definitions/LoginResponse"
+            }
+          },
+          "400": {
+            "description": "Credenciales inválidas",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/usuarios/profile": {
+      "get": {
+        "tags": ["Usuarios"],
+        "summary": "Obtener perfil del usuario",
+        "description": "Retorna la información del perfil del usuario autenticado",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Perfil obtenido exitosamente",
+            "schema": {
+              "$ref": "#/definitions/Usuario"
+            }
+          },
+          "401": {
+            "description": "No autorizado",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Mascota": {
+      "type": "object",
+      "required": ["nombre", "tipo", "raza", "edad", "descripcion"],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "ID único de la mascota"
+        },
+        "nombre": {
+          "type": "string",
+          "example": "Luna",
+          "description": "Nombre de la mascota"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": ["Perro", "Gato", "Conejo", "Ave", "Otro"],
+          "example": "Perro",
+          "description": "Tipo de mascota"
+        },
+        "raza": {
+          "type": "string",
+          "example": "Golden Retriever",
+          "description": "Raza de la mascota"
+        },
+        "edad": {
+          "type": "number",
+          "example": 2,
+          "description": "Edad en años"
+        },
+        "descripcion": {
+          "type": "string",
+          "example": "Mascota muy cariñosa y juguetona",
+          "description": "Descripción detallada de la mascota"
+        },
+        "adoptado": {
+          "type": "boolean",
+          "example": false,
+          "description": "Estado de adopción"
+        },
+        "imagen": {
+          "type": "string",
+          "example": "/images/luna.jpg",
+          "description": "URL de la imagen de la mascota"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de última actualización"
+        }
+      }
+    },
+    "Usuario": {
+      "type": "object",
+      "required": ["email", "nombre", "clave"],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "ID único del usuario"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "example": "usuario@petadopt.com",
+          "description": "Email del usuario"
+        },
+        "nombre": {
+          "type": "string",
+          "example": "Juan Pérez",
+          "description": "Nombre completo del usuario"
+        },
+        "telefono": {
+          "type": "string",
+          "example": "+1234567890",
+          "description": "Teléfono del usuario (opcional)"
+        },
+        "clave": {
+          "type": "string",
+          "example": "password123",
+          "description": "Contraseña del usuario"
+        }
+      }
+    },
+    "LoginRequest": {
+      "type": "object",
+      "required": ["email", "clave"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "example": "admin@petadopt.com"
+        },
+        "clave": {
+          "type": "string",
+          "example": "admin123"
+        }
+      }
+    },
+    "LoginResponse": {
+      "type": "object",
+      "properties": {
+        "msg": {
+          "type": "string",
+          "example": "Login exitoso"
+        },
+        "token": {
+          "type": "string",
+          "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "example": "Mensaje de error"
+        }
+      }
+    },
+    "HealthCheck": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "example": "ok"
+        },
+        "message": {
+          "type": "string",
+          "example": "PETADOPT API is running"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mode": {
+          "type": "string",
+          "example": "online"
+        }
+      }
+    }
+  }
+}
