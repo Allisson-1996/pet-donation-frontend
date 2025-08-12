@@ -43,7 +43,7 @@ export function WelcomeScreen({ onNext }: WelcomeScreenProps) {
             
           </h1>
           <p className="text-blue-100 text-sm leading-relaxed px-4">
-            adopcion de mascota seguray amorosa
+            adopcion de mascota segura y amorosa
             <br />
             experiencia diseñada para conectar
             <br />

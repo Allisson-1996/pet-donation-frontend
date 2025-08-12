@@ -18,7 +18,7 @@ export function PantallaDetalle({ mascota, onNavegar }: PantallaDetalleProps) {
   const mascotaDefault = {
     id: 1,
     nombre: "Luna Mimimi",
-    precio: "$27.45",
+    precio: "",
     imagen: "🐕",
     descripcion: "Adorable compañero con luz y efectos de sonido para niños.",
     colores: ["from-teal-400 to-teal-500", "from-white to-gray-100", "from-purple-400 to-purple-500"],
